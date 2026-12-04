@@ -7,10 +7,10 @@
 <style>
 /* VOICE  a well-edited magazine page: calm, confident, a little literary, about tools for builders
    IDEA   an editorial index: italic serif headlines, warm paper, one magenta ink for marks and moments
-   PICTURE a hairline scale of GitHub stars with every repo as a magenta dot; tap one to jump to its entry
+   PICTURE the five most-starred repos as thin magenta bars; tap one to jump to its entry
    COLOUR paper #f8f4f1 / night #151213, ink #1c1719, magenta #b0136a (night #ff6fb5); black solid buttons
    TYPE   Cormorant Garamond italic 500/600 for display and repo names, Geist 400/500 for reading and controls
-   LAYOUT centred masthead, then the scale, then a ruled index of entries; numbered circles only for the download steps */
+   LAYOUT centred masthead, then a short most-starred list, then a ruled index of entries; numbered circles only for the download steps */
 @font-face{font-family:Cormorant;font-style:italic;font-weight:500;font-display:swap;src:url(cormorant-500-italic.woff2) format("woff2")}
 @font-face{font-family:Cormorant;font-style:italic;font-weight:600;font-display:swap;src:url(cormorant-600-italic.woff2) format("woff2")}
 @font-face{font-family:Geist;font-weight:400;font-display:swap;src:url(geist-400.woff2) format("woff2")}
@@ -52,18 +52,20 @@ h1 em{color:var(--mg);font-style:italic}
  @keyframes settle{from{filter:blur(6px);letter-spacing:.02em;opacity:.35}}
 }
 
-.scale{border-top:1px solid var(--line);position:relative;margin-top:8px}
-.fig{position:relative;height:150px}
-.fig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.fig text{font:400 12px var(--sans);fill:var(--dim);font-variant-numeric:tabular-nums}
-.fig .nm{font:600 italic 19px var(--serif);fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:6px}
-.tick{cursor:pointer;outline:none}
 .inreel{color:var(--mg)}
-.tick circle{transition:r .25s var(--ease)}
-.tick:hover .nm,.tick:focus-visible .nm{fill:var(--mg)}
-.tick:hover circle,.tick:focus-visible circle{r:7}
-.tick:focus-visible .ring{stroke:var(--mg)}
-.cap{display:flex;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;font-size:13px;color:var(--dim);border-bottom:1px solid var(--rule);padding:12px 0 16px}
+.top{border-top:1px solid var(--line);margin-top:8px;padding-top:28px}
+.top h2{font:500 italic 28px/1.1 var(--serif);margin:0 0 14px}
+.bars{list-style:none;margin:0;padding:0}
+.bars li+li{border-top:1px solid var(--rule)}
+.bar-row{display:grid;grid-template-columns:minmax(0,13rem) minmax(0,1fr) 4.5rem;align-items:center;gap:20px;width:100%;min-height:52px;padding:8px 0;border:0;background:none;color:var(--ink);text-align:left;cursor:pointer;font:inherit}
+.bar-row .n{font:600 italic 22px/1.1 var(--serif);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;transition:color .2s var(--ease)}
+.bar-row .track{height:6px;border-radius:3px;background:var(--rule);overflow:hidden}
+.bar-row .fill{display:block;height:100%;width:var(--w);background:var(--mg);border-radius:3px;transform-origin:left;transition:filter .2s var(--ease)}
+.bar-row .v{text-align:right;font-variant-numeric:tabular-nums;color:var(--dim);font-size:15px}
+.bar-row:hover .n{color:var(--mg)}
+@media(prefers-reduced-motion:no-preference){.bar-row .fill{animation:grow 1s var(--ease) both}.bars li:nth-child(2) .fill{animation-delay:.06s}.bars li:nth-child(3) .fill{animation-delay:.12s}.bars li:nth-child(4) .fill{animation-delay:.18s}.bars li:nth-child(5) .fill{animation-delay:.24s}@keyframes grow{from{transform:scaleX(.08)}}}
+.cap{display:flex;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;font-size:13px;color:var(--dim);border-bottom:1px solid var(--rule);padding:14px 0 16px}
+@media(max-width:560px){.bar-row{grid-template-columns:minmax(0,1fr) 4rem;gap:6px 12px}.bar-row .track{grid-column:1/-1;grid-row:2}}
 
 .bar{display:flex;gap:14px 22px;flex-wrap:wrap;align-items:center;padding-block:48px 20px}
 .search{position:relative;flex:1 1 260px;max-width:400px}
@@ -154,10 +156,11 @@ footer .logo{color:var(--ink);font-size:20px}
 </header>
 
 <div class="wrap">
-  <div class="scale">
-    <div class="fig" id="fig" role="group" aria-label="Scale of GitHub stars. Each repo is a dot; the five most-starred are named. Select one to jump to its entry."><svg id="sv"></svg></div>
-    <div class="cap"><span>GitHub stars, 0 to 350k. Each dot is a repo; the five most-starred are named.</span><span>Counts and licenses checked Dec 4, 2026</span></div>
-  </div>
+  <section class="top" aria-labelledby="top-h">
+    <h2 id="top-h">Most starred</h2>
+    <ol class="bars" id="bars"></ol>
+    <div class="cap"><span>GitHub stars. Tap a repo to jump to it.</span><span>Counts and licenses checked Dec 4, 2026</span></div>
+  </section>
 </div>
 
 <main class="wrap" id="repos">
@@ -240,7 +243,6 @@ const $=id=>document.getElementById(id);
 const LIC={Custom:'Custom: free for individuals and small teams, larger companies pay',none:'No license file: all rights reserved by its author',MotionSites:'MIT for the skill; example prompts and media are not for resale'};
 const licText=l=>LIC[l]||l;
 const CATS=['All',...[...new Set(REPOS.map(x=>x.cat))].sort()];
-const LABELLED=new Set([...REPOS].sort((a,b)=>b.stars-a.stars).slice(0,5).map(x=>x.name));
 let cat='All',q='',sort='new';
 $('seg').innerHTML=CATS.map(c=>`<button type="button" aria-pressed="${c==='All'}" data-c="${c}">${c}</button>`).join('');
 
@@ -267,40 +269,15 @@ $('tb').addEventListener('click',async e=>{
   b.classList.add('ok');clearTimeout(b._t);b._t=setTimeout(()=>b.classList.remove('ok'),1500);
 });
 
-// the scale
-const s=$('sv'),MAX=350000;
-function draw(){
-  const W=s.clientWidth;if(!W)return;
-  const narrow=W<560,x=v=>v/MAX*W;
-  let g='';
-  for(let v=0;v<=MAX;v+=10000){const big=v%50000===0;g+=`<line x1="${x(v)}" y1="0" x2="${x(v)}" y2="${big?12:6}" stroke="currentColor" stroke-width="1" opacity="${big?.8:.4}"/>`;
-    if(big&&(!narrow||v%100000===0))g+=`<text x="${Math.min(Math.max(x(v),12),W-14)}" y="30" text-anchor="middle">${v?v/1000+'k':'0'}</text>`;}
-  const pts=[...REPOS].sort((a,b)=>a.stars-b.stars),lanes=[];
-  let dots='';
-  let t='',st='';
-  for(const p of pts){
-    if(!LABELLED.has(p.name)){dots+=`<g class="tick" data-n="${esc(p.name)}"><title>${esc(p.name)}, ${k(p.stars)} stars</title><circle cx="${x(p.stars)}" cy="0" r="4" fill="var(--mg)" opacity=".55"/></g>`;continue;}
-    const px=x(p.stars),lbl=narrow&&p.name.length>12?p.name.slice(0,11)+'…':p.name,w=lbl.length*(narrow?7.6:8.4)+18;
-    const anchor=px<w/2?'start':px>W-w/2?'end':'middle',l0=anchor==='start'?px-4:anchor==='end'?px-w+4:px-w/2;
-    let lane=0;while(lanes[lane]!==undefined&&lanes[lane]>l0)lane++;lanes[lane]=l0+w;
-    const ly=72+lane*36;
-    st+=`<line x1="${px}" y1="6" x2="${px}" y2="${ly-20}" stroke="var(--mg)" stroke-width="1"/>`;
-    t+=`<g class="tick" tabindex="0" role="link" data-n="${esc(p.name)}" aria-label="${esc(p.r)}, ${k(p.stars)} stars">
-      <circle class="ring" cx="${px}" cy="0" r="5" fill="var(--mg)" stroke="transparent" stroke-width="2"/>
-      <rect x="${l0}" y="${ly-20}" width="${w}" height="30" fill="transparent"/>
-      <text class="nm" x="${px}" y="${ly}" text-anchor="${anchor}">${esc(lbl)}</text></g>`;
-  }
-  s.innerHTML=`<g style="color:var(--line)">${g}</g><g aria-hidden="true">${st}${dots}</g>${t}`;
-  $('fig').style.height=Math.max(72+lanes.length*36-10,110)+'px';
-}
-new ResizeObserver(draw).observe(s);
+// most starred
+const TOP=[...REPOS].sort((a,b)=>b.stars-a.stars).slice(0,5),MAXS=TOP[0].stars;
+$('bars').innerHTML=TOP.map(x=>`<li><button type="button" class="bar-row" data-n="${esc(x.name)}" aria-label="${esc(x.name)}, ${k(x.stars)} stars. Jump to it in the list"><span class="n">${esc(x.name)}</span><span class="track" aria-hidden="true"><span class="fill" style="--w:${(x.stars/MAXS*100).toFixed(1)}%"></span></span><span class="v">${k(x.stars)}</span></button></li>`).join('');
 function jump(n){
   if(cat!=='All'||q){cat='All';q='';$('q').value='';for(const c of $('seg').children)c.setAttribute('aria-pressed',c.dataset.c==='All');render();}
   const el=$('repo-'+n);if(!el)return;el.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
   el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1400);el.querySelector('a').focus({preventScroll:true});
 }
-s.addEventListener('click',e=>{const g=e.target.closest('.tick');if(g)jump(g.dataset.n);});
-s.addEventListener('keydown',e=>{const g=e.target.closest('.tick');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();jump(g.dataset.n);}});
+$('bars').addEventListener('click',e=>{const b=e.target.closest('.bar-row');if(b)jump(b.dataset.n);});
 render();
 }
 </script>
