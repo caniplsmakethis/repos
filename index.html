@@ -58,6 +58,7 @@ h1 em{color:var(--mg);font-style:italic}
 .fig text{font:400 12px var(--sans);fill:var(--dim);font-variant-numeric:tabular-nums}
 .fig .nm{font:600 italic 19px var(--serif);fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:6px}
 .tick{cursor:pointer;outline:none}
+.inreel{color:var(--mg)}
 .tick circle{transition:r .25s var(--ease)}
 .tick:hover .nm,.tick:focus-visible .nm{fill:var(--mg)}
 .tick:hover circle,.tick:focus-visible circle{r:7}
@@ -148,14 +149,14 @@ footer .logo{color:var(--ink);font-size:20px}
 
 <header class="wrap" id="top">
   <h1>The repo <em>index</em></h1>
-  <p class="dek">Every tool from the Reels, kept in one place.</p>
-  <p class="lede">Each GitHub repo featured on <b>Workflow Unlocked</b>, with what it does, its license and a direct link. Saw one in a Reel? It's here.</p>
+  <p class="dek">The tools from the Reels, and the rest of the collection.</p>
+  <p class="lede">Every GitHub repo saved by <b>Workflow Unlocked</b>, with what it does, its license and a direct link. The ones featured in a Reel are marked.</p>
 </header>
 
 <div class="wrap">
   <div class="scale">
-    <div class="fig" id="fig" role="group" aria-label="Scale of GitHub stars. Each repo is a dot; select one to jump to its entry."><svg id="sv"></svg></div>
-    <div class="cap"><span>GitHub stars, 0 to 350k. Each dot is a repo.</span><span>Counts and licenses checked Dec 4, 2026</span></div>
+    <div class="fig" id="fig" role="group" aria-label="Scale of GitHub stars. Each repo is a dot; the five most-starred are named. Select one to jump to its entry."><svg id="sv"></svg></div>
+    <div class="cap"><span>GitHub stars, 0 to 350k. Each dot is a repo; the five most-starred are named.</span><span>Counts and licenses checked Dec 4, 2026</span></div>
   </div>
 </div>
 
@@ -164,7 +165,7 @@ footer .logo{color:var(--ink);font-size:20px}
   <div class="bar">
     <label class="search"><span class="sr">Search repos</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Search: design, video, agents" autocomplete="off"></label>
     <div class="seg" id="seg" role="group" aria-label="Filter by category"></div>
-    <label class="sortl"><span class="sr">Sort</span><select id="sort"><option value="new">Newest in Reels</option><option value="stars">Most stars</option><option value="az">A to Z</option></select></label>
+    <label class="sortl"><span class="sr">Sort</span><select id="sort"><option value="new">Recently added</option><option value="stars">Most stars</option><option value="az">A to Z</option></select></label>
   </div>
   <table>
     <thead><tr><th>Repo</th><th>What it does</th><th class="cat">Category</th><th class="num">Stars</th><th>License</th><th class="act"><span class="sr">Links</span></th></tr></thead>
@@ -189,7 +190,7 @@ footer .logo{color:var(--ink);font-size:20px}
       <div class="cols">
         <div><h3>Privacy</h3><p>This site collects no personal data. No forms, accounts, analytics or ads, and the search box never leaves your browser. Fonts are hosted with the page. The site itself is hosted on GitHub Pages, and GitHub records visitors' IP addresses for security, as described in <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages#data-collection">GitHub's Pages data note</a>.</p></div>
         <div><h3>Cookies</h3><p>No cookies and nothing stored on your device, so there's no cookie banner. If that ever changes, you'll be asked first.</p></div>
-        <div><h3>Terms</h3><p>A free list of links to open-source projects made by other people. Workflow Unlocked isn't affiliated with GitHub or the repo authors. Each project comes under its own license, with no guarantee from us. Use at your own risk.</p></div>
+        <div><h3>Terms</h3><p>A free list of links to projects on GitHub made by other people. Workflow Unlocked isn't affiliated with GitHub or the repo authors. Each project comes under its own license, with no guarantee from us. Use at your own risk.</p></div>
         <div><h3>Refunds and contact</h3><p>Nothing is sold here, so there's nothing to refund. Workflow Unlocked is an independent creator account. Questions or a takedown request: message <a href="https://www.instagram.com/workflowunlockedtm/">@workflowunlockedtm</a> on Instagram.</p></div>
       </div>
       <p class="note">Last updated Dec 4, 2026.</p>
@@ -205,26 +206,49 @@ footer .logo{color:var(--ink);font-size:20px}
 <script>
 {
 const REPOS=[
- {r:'obra/superpowers',cat:'Agents',stars:332686,lic:'MIT',reel:'2026-12-03',d:'A skills framework and a step-by-step development method for coding agents.'},
- {r:'paperclipai/paperclip',cat:'Agents',stars:119436,lic:'MIT',reel:'2026-12-03',d:'An open-source app for managing AI agents at work.'},
- {r:'pbakaus/impeccable',cat:'Design',stars:121935,lic:'Apache-2.0',reel:'2026-12-03',d:'A design vocabulary for coding agents: polish, critique and audit your UI, and catch AI slop before it ships.'},
- {r:'Leonxlnx/taste-skill',cat:'Design',stars:125526,lic:'MIT',reel:'2026-12-03',d:'Gives coding agents taste: art direction, reference images and a browser check instead of generic pages.'},
- {r:'blader/humanizer',cat:'Writing',stars:76971,lic:'MIT',reel:'2026-12-03',d:'Strips the tell-tale signs of AI-generated writing out of your text.'},
- {r:'remotion-dev/remotion',cat:'Video',stars:77613,lic:'Custom',reel:'2026-12-03',d:'Make videos with code: write React components and render them to video.'}
+ {r:'Jakeschincariol/youtube-agent-skill',cat:'Video',stars:8733,lic:'MIT',added:'2026-12-04T06:47',d:'A set of Claude skills for running a YouTube channel: hooks and scripts, title and thumbnail checks, and edit plans.'},
+ {r:'mvanhorn/last30days-skill',cat:'Agents',stars:80593,lic:'MIT',added:'2026-12-04T06:47',d:'An agent skill that researches what people said about a topic in the last 30 days across Reddit, X, YouTube, TikTok and more.'},
+ {r:'tashfeenahmed/freellmapi',cat:'Tools',stars:62171,lic:'MIT',added:'2026-12-04T06:36',d:'Puts many free AI model providers behind one OpenAI-style endpoint, so you can switch between them in one place.'},
+ {r:'SegFault42/HeliosGen',cat:'Media',stars:3463,lic:'none',added:'2026-12-04T06:04',d:'A self-hosted desktop app for AI image generation.'},
+ {r:'storytold/photocraft',cat:'Media',stars:82959,lic:'Apache-2.0',added:'2026-12-04T06:03',d:'A photo editor written from scratch in Rust.'},
+ {r:'heydamir/unslop',cat:'Design',stars:26081,lic:'CC-BY-4.0',added:'2026-12-04T01:20',d:'A Claude skill that reworks generic, AI-looking interfaces into designed ones.'},
+ {r:'debpalash/VoiceStudio',cat:'Media',stars:122641,lic:'AGPL-3.0',added:'2026-12-03T21:59',d:'A local voice studio: voice cloning, dubbing, dictation, transcription and audiobooks on your own computer.'},
+ {r:'JuliusBrussee/caveman',cat:'Agents',stars:124861,lic:'Apache-2.0',added:'2026-12-03T20:35',d:'Makes coding agents answer in fewer words and trims tool output, to save tokens.'},
+ {r:'remotion-dev/remotion',cat:'Video',stars:77617,lic:'Custom',reel:1,added:'2026-12-03T18:02',d:'Make videos with code: write React components and render them to video.'},
+ {r:'ethanplusai/sellbird',cat:'Agents',stars:8308,lic:'AGPL-3.0',added:'2026-12-03T17:54',d:'An outreach tool that runs on your Claude or ChatGPT plan: finds companies and contacts and drafts emails.'},
+ {r:'ComposioHQ/composio',cat:'Agents',stars:31431,lic:'MIT',added:'2026-12-03T17:40',d:'Connects AI agents to outside apps and tools, with sign-in handling and a sandbox to run them.'},
+ {r:'Motionsites-AI/claude-skill',cat:'Design',stars:2848,lic:'MotionSites',added:'2026-12-03T05:44',d:'A Claude skill for building cinematic, animated landing pages.'},
+ {r:'tt-a1i/archify',cat:'Design',stars:103311,lic:'Apache-2.0',added:'2026-12-03T04:57',d:'Turns an idea, plan or codebase into an interactive diagram or a one-page explainer.'},
+ {r:'nextlevelbuilder/ui-ux-pro-max-skill',cat:'Design',stars:158663,lic:'MIT',added:'2026-12-03T04:56',d:'A design skill that gives coding agents UI and UX guidance for web and mobile.'},
+ {r:'obra/superpowers',cat:'Agents',stars:332702,lic:'MIT',reel:1,added:'2026-12-03T04:55',d:'A skills framework and a step-by-step development method for coding agents.'},
+ {r:'nexu-io/open-design',cat:'Design',stars:111028,lic:'Apache-2.0',added:'2026-12-03T04:54',d:'A local AI design workspace for prototypes, websites, dashboards, slides and images.'},
+ {r:'paperclipai/paperclip',cat:'Agents',stars:119446,lic:'MIT',reel:1,added:'2026-12-03T04:53',d:'An open-source app for managing AI agents at work.'},
+ {r:'JunkFood02/Seal',cat:'Tools',stars:31303,lic:'GPL-3.0',added:'2026-12-03T04:33',d:'An Android app for downloading video and audio, built on yt-dlp.'},
+ {r:'yt-dlp/yt-dlp',cat:'Tools',stars:212867,lic:'Unlicense',added:'2026-12-03T04:33',d:'A command-line tool for downloading video and audio from many sites.'},
+ {r:'AgriciDaniel/claude-shorts',cat:'Video',stars:700,lic:'MIT',added:'2026-12-03T04:32',d:'A Claude Code skill that cuts long videos into shorts with animated captions, rendered with Remotion.'},
+ {r:'rushindrasinha/youtube-shorts-pipeline',cat:'Video',stars:2435,lic:'MIT',added:'2026-12-03T04:32',d:'An automated YouTube Shorts pipeline: script, visuals, voiceover, captions and upload.'},
+ {r:'mromidev/claude-animated-shorts',cat:'Video',stars:6196,lic:'MIT',added:'2026-12-03T04:32',d:'A Claude skill for animated story shorts: 2D characters in a 3D world, made with three.js and Remotion.'},
+ {r:'kylezantos/design-motion-principles',cat:'Design',stars:1700,lic:'MIT',added:'2026-12-03T04:31',d:'A motion design skill: build interface animations with purpose, or audit the ones you have.'},
+ {r:'pbakaus/impeccable',cat:'Design',stars:121946,lic:'Apache-2.0',reel:1,added:'2026-12-03T04:29',d:'A design vocabulary for coding agents: polish, critique and audit your UI, and catch AI slop before it ships.'},
+ {r:'blader/humanizer',cat:'Writing',stars:76979,lic:'MIT',reel:1,added:'2026-12-03T04:27',d:'Strips the tell-tale signs of AI-generated writing out of your text.'},
+ {r:'Leonxlnx/taste-skill',cat:'Design',stars:125531,lic:'MIT',reel:1,added:'2026-12-03T04:26',d:'Gives coding agents taste: art direction, reference images and a browser check instead of generic pages.'}
 ].map((x,i)=>({...x,i,owner:x.r.split('/')[0],name:x.r.split('/')[1]}));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const k=n=>(Math.round(n/100)/10).toLocaleString('en-US')+'k';
 const $=id=>document.getElementById(id);
-const licText=l=>l==='Custom'?'Custom: free for individuals and small teams, larger companies pay':l;
+const LIC={Custom:'Custom: free for individuals and small teams, larger companies pay',none:'No license file: all rights reserved by its author',MotionSites:'MIT for the skill; example prompts and media are not for resale'};
+const licText=l=>LIC[l]||l;
+const CATS=['All',...[...new Set(REPOS.map(x=>x.cat))].sort()];
+const LABELLED=new Set([...REPOS].sort((a,b)=>b.stars-a.stars).slice(0,5).map(x=>x.name));
 let cat='All',q='',sort='new';
-$('seg').innerHTML=['All','Agents','Design','Writing','Video'].map(c=>`<button type="button" aria-pressed="${c==='All'}" data-c="${c}">${c}</button>`).join('');
+$('seg').innerHTML=CATS.map(c=>`<button type="button" aria-pressed="${c==='All'}" data-c="${c}">${c}</button>`).join('');
 
 function render(){
   const list=REPOS.filter(x=>(cat==='All'||x.cat===cat)&&(!q||(x.r+' '+x.d+' '+x.cat).toLowerCase().includes(q)));
-  list.sort(sort==='stars'?(a,b)=>b.stars-a.stars:sort==='az'?(a,b)=>a.name.localeCompare(b.name):(a,b)=>b.reel.localeCompare(a.reel)||a.i-b.i);
+  list.sort(sort==='stars'?(a,b)=>b.stars-a.stars:sort==='az'?(a,b)=>a.name.localeCompare(b.name):(a,b)=>b.added.localeCompare(a.added)||a.i-b.i);
   $('tb').innerHTML=list.length?list.map(x=>`
    <tr class="row" id="repo-${esc(x.name)}">
-    <td><div class="nm2">${esc(x.name)}</div><div class="own">by ${esc(x.owner)}</div></td>
+    <td><div class="nm2">${esc(x.name)}</div><div class="own">by ${esc(x.owner)}${x.reel?' · <span class="inreel">In a Reel</span>':''}</div></td>
     <td class="what">${esc(x.d)}</td>
     <td class="cat">${esc(x.cat)}</td>
     <td class="num">${k(x.stars)}</td>
@@ -251,8 +275,10 @@ function draw(){
   for(let v=0;v<=MAX;v+=10000){const big=v%50000===0;g+=`<line x1="${x(v)}" y1="0" x2="${x(v)}" y2="${big?12:6}" stroke="currentColor" stroke-width="1" opacity="${big?.8:.4}"/>`;
     if(big&&(!narrow||v%100000===0))g+=`<text x="${Math.min(Math.max(x(v),12),W-14)}" y="30" text-anchor="middle">${v?v/1000+'k':'0'}</text>`;}
   const pts=[...REPOS].sort((a,b)=>a.stars-b.stars),lanes=[];
+  let dots='';
   let t='',st='';
   for(const p of pts){
+    if(!LABELLED.has(p.name)){dots+=`<g class="tick" data-n="${esc(p.name)}"><title>${esc(p.name)}, ${k(p.stars)} stars</title><circle cx="${x(p.stars)}" cy="0" r="4" fill="var(--mg)" opacity=".55"/></g>`;continue;}
     const px=x(p.stars),lbl=narrow&&p.name.length>12?p.name.slice(0,11)+'…':p.name,w=lbl.length*(narrow?7.6:8.4)+18;
     const anchor=px<w/2?'start':px>W-w/2?'end':'middle',l0=anchor==='start'?px-4:anchor==='end'?px-w+4:px-w/2;
     let lane=0;while(lanes[lane]!==undefined&&lanes[lane]>l0)lane++;lanes[lane]=l0+w;
@@ -263,7 +289,7 @@ function draw(){
       <rect x="${l0}" y="${ly-20}" width="${w}" height="30" fill="transparent"/>
       <text class="nm" x="${px}" y="${ly}" text-anchor="${anchor}">${esc(lbl)}</text></g>`;
   }
-  s.innerHTML=`<g style="color:var(--line)">${g}</g><g aria-hidden="true">${st}</g>${t}`;
+  s.innerHTML=`<g style="color:var(--line)">${g}</g><g aria-hidden="true">${st}${dots}</g>${t}`;
   $('fig').style.height=Math.max(72+lanes.length*36-10,110)+'px';
 }
 new ResizeObserver(draw).observe(s);
