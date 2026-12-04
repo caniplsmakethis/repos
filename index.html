@@ -135,7 +135,7 @@ footer .logo{color:var(--ink);font-size:20px}
  tr.row td.what,tr.row td.lic,tr.row td.act{grid-column:1/-1}
  tr.row td.cat{display:none}
  tr.row td.num{grid-column:2;grid-row:1;padding-top:6px}
- tr.row td.lic::before{content:"License: "}
+ tr.row td.lic:not(.off)::before{content:"License: "}
  .act{text-align:left;padding-top:8px!important}
  .lic{max-width:none}
 }
@@ -152,7 +152,7 @@ footer .logo{color:var(--ink);font-size:20px}
 <header class="wrap" id="top">
   <h1>The repo <em>index</em></h1>
   <p class="dek">The tools from the Reels, and the rest of the collection.</p>
-  <p class="lede">Every GitHub repo saved by <b>Workflow Unlocked</b>, with what it does, its license and a direct link. The ones featured in a Reel are marked.</p>
+  <p class="lede">Every GitHub repo saved by <b>Workflow Unlocked</b>, with what it does, its license and a direct link, plus the other AI tools featured in the Reels. The ones featured in a Reel are marked.</p>
 </header>
 
 <div class="wrap">
@@ -193,7 +193,7 @@ footer .logo{color:var(--ink);font-size:20px}
       <div class="cols">
         <div><h3>Privacy</h3><p>This site collects no personal data. No forms, accounts, analytics or ads, and the search box never leaves your browser. Fonts are hosted with the page. The site itself is hosted on GitHub Pages, and GitHub records visitors' IP addresses for security, as described in <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages#data-collection">GitHub's Pages data note</a>.</p></div>
         <div><h3>Cookies</h3><p>No cookies and nothing stored on your device, so there's no cookie banner. If that ever changes, you'll be asked first.</p></div>
-        <div><h3>Terms</h3><p>A free list of links to projects on GitHub made by other people. Workflow Unlocked isn't affiliated with GitHub or the repo authors. Each project comes under its own license, with no guarantee from us. Use at your own risk.</p></div>
+        <div><h3>Terms</h3><p>A free list of links to projects on GitHub and to other AI tools, all made by other people. Workflow Unlocked isn't affiliated with GitHub, the repo authors or the tool makers. Each project comes under its own license, with no guarantee from us. Use at your own risk.</p></div>
         <div><h3>Refunds and contact</h3><p>Nothing is sold here, so there's nothing to refund. Workflow Unlocked is an independent creator account. Questions or a takedown request: message <a href="https://www.instagram.com/workflowunlockedtm/">@workflowunlockedtm</a> on Instagram.</p></div>
       </div>
       <p class="note">Last updated Dec 4, 2026.</p>
@@ -237,7 +237,7 @@ const REPOS=[
  {r:'pbakaus/impeccable',cat:'Design',stars:121946,lic:'Apache-2.0',reel:1,added:'2026-12-03T04:29',d:'A design vocabulary for coding agents: polish, critique and audit your UI, and catch AI slop before it ships.'},
  {r:'blader/humanizer',cat:'Writing',stars:76979,lic:'MIT',reel:1,added:'2026-12-03T04:27',d:'Strips the tell-tale signs of AI-generated writing out of your text.'},
  {r:'Leonxlnx/taste-skill',cat:'Design',stars:125531,lic:'MIT',reel:1,added:'2026-12-03T04:26',d:'Gives coding agents taste: art direction, reference images and a browser check instead of generic pages.'}
-].map((x,i)=>({...x,i,owner:x.r.split('/')[0],name:x.r.split('/')[1]}));
+].map((x,i)=>x.url?({...x,i,owner:x.by,name:x.name,stars:0,official:true}):({...x,i,owner:x.r.split('/')[0],name:x.r.split('/')[1]}));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const k=n=>(Math.round(n/100)/10).toLocaleString('en-US')+'k';
 const $=id=>document.getElementById(id);
@@ -248,16 +248,16 @@ let cat='All',q='',sort='new';
 $('seg').innerHTML=CATS.map(c=>`<button type="button" aria-pressed="${c==='All'}" data-c="${c}">${c}</button>`).join('');
 
 function render(){
-  const list=REPOS.filter(x=>(cat==='All'||x.cat===cat)&&(!q||(x.r+' '+x.d+' '+x.cat).toLowerCase().includes(q)));
+  const list=REPOS.filter(x=>(cat==='All'||x.cat===cat)&&(!q||((x.r||x.name+' '+x.owner)+' '+x.d+' '+x.cat).toLowerCase().includes(q)));
   list.sort(sort==='stars'?(a,b)=>b.stars-a.stars:sort==='az'?(a,b)=>a.name.localeCompare(b.name):(a,b)=>b.added.localeCompare(a.added)||a.i-b.i);
   $('tb').innerHTML=list.length?list.map(x=>`
    <tr class="row" id="repo-${esc(x.name)}">
     <td><div class="nm2">${esc(x.name)}</div><div class="own">by ${esc(x.owner)}${x.reel?' · <span class="inreel">In a Reel</span>':''}</div></td>
     <td class="what">${esc(x.d)}</td>
     <td class="cat">${esc(x.cat)}</td>
-    <td class="num">${k(x.stars)}</td>
-    <td class="lic">${esc(licText(x.lic))}</td>
-    <td class="act"><a class="btn go" href="https://github.com/${esc(x.r)}">Open on GitHub</a><button type="button" class="btn cp" data-r="${esc(x.r)}" aria-label="Copy the git clone command for ${esc(x.name)}"><span class="lab"><span class="idle">Copy clone</span><span class="done" aria-hidden="true">Copied</span></span></button></td>
+    <td class="num">${x.official?esc(x.price||''):k(x.stars)}</td>
+    <td class="lic${x.official?' off':''}">${x.official?'Official site, not a GitHub repo':esc(licText(x.lic))}</td>
+    <td class="act">${x.official?`<a class="btn go" href="${esc(x.url)}">Open official site</a>`:`<a class="btn go" href="https://github.com/${esc(x.r)}">Open on GitHub</a><button type="button" class="btn cp" data-r="${esc(x.r)}" aria-label="Copy the git clone command for ${esc(x.name)}"><span class="lab"><span class="idle">Copy clone</span><span class="done" aria-hidden="true">Copied</span></span></button>`}</td>
    </tr>`).join(''):`<tr class="empty"><td colspan="6"><p>Nothing matches “${esc(q)}”.</p><span>Try a shorter word, or pick All.</span></td></tr>`;
 }
 $('seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;for(const c of $('seg').children)c.setAttribute('aria-pressed',c===b);render();});
@@ -271,7 +271,7 @@ $('tb').addEventListener('click',async e=>{
 });
 
 // most starred
-const TOP=[...REPOS].sort((a,b)=>b.stars-a.stars).slice(0,5),MAXS=TOP[0].stars;
+const TOP=[...REPOS].filter(x=>x.stars>0).sort((a,b)=>b.stars-a.stars).slice(0,5),MAXS=TOP[0].stars;
 $('bars').innerHTML=TOP.map(x=>`<li><button type="button" class="bar-row" data-n="${esc(x.name)}" aria-label="${esc(x.name)}, ${k(x.stars)} stars. Jump to it in the list"><span class="n">${esc(x.name)}</span><span class="track" aria-hidden="true"><span class="fill" style="--w:${(x.stars/MAXS*100).toFixed(1)}%"></span></span><span class="v">${k(x.stars)}</span></button></li>`).join('');
 function jump(n){
   if(cat!=='All'||q){cat='All';q='';$('q').value='';for(const c of $('seg').children)c.setAttribute('aria-pressed',c.dataset.c==='All');render();}
